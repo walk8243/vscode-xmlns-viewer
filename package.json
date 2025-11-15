@@ -1,0 +1,60 @@
+{
+  "name": "vscode-xmlns-viewer",
+  "version": "1.0.0",
+  "description": "XML名前空間（`xmlns`）を正しく解釈して視覚的に表示する、VSCode（Visual Studio Code）拡張機能のビューアです。",
+  "main": "./dist/extension.js",
+  "engines": {
+    "vscode": "^1.106.0"
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/walk8243/vscode-xmlns-viewer.git"
+  },
+  "keywords": [],
+  "author": "walk8243 <walk8243@gmail.com> (https://walk8243.xyz/)",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/walk8243/vscode-xmlns-viewer/issues"
+  },
+  "homepage": "https://github.com/walk8243/vscode-xmlns-viewer#readme",
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "vscode-xmlns-viewer.helloWorld",
+        "title": "Hello World"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.106.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.27.0",
+    "eslint": "^9.39.1",
+    "generator-code": "^1.11.14",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.3",
+    "yo": "^6.0.0"
+  }
+}
